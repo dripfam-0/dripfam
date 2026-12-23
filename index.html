@@ -250,7 +250,12 @@ async function checkAdmin(){
 }
 
 async function goAdmin(){
- if(!currentUser){location.hash="admin";return}
+ showAdmin();
+ if(!currentUser){
+  $("loginBox").style.display="block";
+  $("adminContent").style.display="none";
+  return;
+ }
  const ok=await checkAdmin();
  if(ok)showAdmin();
 }
