@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRIPFAM — Streetwear</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090909;color:#fff;font-family:Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{height:75px;border-bottom:1px solid #292929;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;background:#090909;z-index:5}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px}
+nav{display:flex;gap:22px;align-items:center}
+nav a{color:#ccc;text-decoration:none;font-size:13px}
+nav button{background:none;color:white;border:0}
+.hero{min-height:430px;display:flex;align-items:center;padding:50px 8%;background:linear-gradient(90deg,#080808 10%,#080808aa 65%,#08080855),url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero h1{font-size:clamp(48px,9vw,100px);font-weight:900;line-height:.9;letter-spacing:-5px}
+.hero p{color:#ccc;margin:20px 0;font-size:14px}
+.btn{background:#fff;color:#000;padding:13px 22px;border:0;font-weight:bold}
+.section{padding:55px 6%}
+.section h2{font-size:28px;margin-bottom:25px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{background:#141414;padding-bottom:17px}
+.product img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#222}
+.product h3{font-size:15px;margin:13px 12px 7px}
+.product p{color:#aaa;margin:0 12px 12px;font-size:13px}
+.product button{margin:0 12px}
+.banner-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.banner{min-height:180px;background:#181818 center/cover;display:flex;flex-direction:column;justify-content:end;padding:20px}
+.banner h3{font-size:22px}
+.banner p{color:#ddd;margin-top:7px}
+footer{padding:35px;text-align:center;border-top:1px solid #292929;color:#777;font-size:12px}
+#login,#admin{display:none;padding:35px 6%;max-width:1000px;margin:auto}
+.panel{background:#151515;padding:22px;margin:18px 0}
+input,textarea,select{width:100%;padding:12px;background:#090909;color:white;border:1px solid #444;margin:7px 0 14px}
+textarea{min-height:75px}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.admin-item{background:#202020;padding:15px;margin:10px 0}
+.admin-item button{margin:5px 5px 0 0}
+.secondary{background:#333;color:white;border:0;padding:10px 14px}
+.danger{background:#8d2020;color:white;border:0;padding:10px 14px}
+.white{background:white;color:black;border:0;padding:10px 14px}
+#notice{position:fixed;bottom:15px;left:15px;background:#fff;color:#000;padding:13px 18px;display:none;z-index:10}
+#cart{position:fixed;right:0;top:0;width:min(380px,100%);height:100vh;background:#151515;z-index:8;padding:25px;display:none;overflow:auto}
+.cart-line{padding:12px 0;border-bottom:1px solid #444}
+@media(max-width:750px){.products{grid-template-columns:repeat(2,1fr)}.banner-grid{grid-template-columns:1fr}.hero{min-height:350px}nav{gap:12px}nav a{font-size:11px}.logo{font-size:21px}.admin-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">DRIPFAM.</div>
+<nav>
+<a href="#" onclick="showStore()">MAĞAZA</a>
+<a href="#products">ÜRÜNLER</a>
+<button onclick="openCart()">SEPET (<span id="cartCount">0</span>)</button>
+</nav>
+</header>
+
+<main id="store">
+<section class="hero" id="hero">
+<div>
+<h1>OWN<br>YOUR<br>STYLE.</h1>
+<p>NOT FOR EVERYONE. MADE FOR THE FAM.</p>
+<a href="#products"><button class="btn">KOLEKSİYONU KEŞFET</button></a>
+</div>
+</section>
+
+<section class="section">
+<div class="banner-grid" id="banners"></div>
+</section>
+
+<section class="section" id="products">
+<h2>SON KOLEKSİYON</h2>
+<div class="products" id="productList">
+<p>Ürünler yükleniyor...</p>
+</div>
+</section>
+</main>
+
+<section id="login">
+<h2>ADMIN GİRİŞİ</h2>
+<div class="panel">
+<label>E-posta</label>
+<input id="email" type="email" placeholder="E-posta adresin">
+<label>Şifre</label>
+<input id="password" type="password" placeholder="Şifren">
+<button class="btn" onclick="login()">GİRİŞ YAP</button>
+<button class="secondary" onclick="showStore()">GERİ DÖN</button>
+</div>
+</section>
+
+<section id="admin">
+<h1>DRIPFAM ADMIN</h1>
+<p style="color:#aaa;margin:10px 0 25px">Mağazanı buradan yönetebilirsin.</p>
+<button class="secondary" onclick="showStore()">MAĞAZAYI GÖR</button>
+<button class="danger" onclick="logout()">ÇIKIŞ YAP</button>
+
+<div class="panel">
+<h2>ÜRÜN EKLE / DÜZENLE</h2>
+<input id="productId" type="hidden">
+<label>Ürün adı</label>
+<input id="pName" placeholder="Örn: DRIPFAM Oversize Tee">
+<label>Açıklama</label>
+<textarea id="pDescription" placeholder="Ürün açıklaması"></textarea>
+<div class="admin-grid">
+<div><label>Fiyat (TL)</label><input id="pPrice" type="number" min="0" placeholder="999"></div>
+<div><label>Kategori</label>
+<select id="pCategory">
+<option>T-shirt</option><option>Hoodie</option><option>Pantolon</option><option>Tracksuit</option><option>Diğer</option>
+</select></div>
+</div>
+<label>Bedenler (örnek: S,M,L,XL)</label>
+<input id="pSizes" placeholder="S,M,L,XL">
+<label>Ürün fotoğrafı</label>
+<input id="pImage" type="file" accept="image/*">
+<button class="btn" onclick="saveProduct()">ÜRÜNÜ KAYDET</button>
+<button class="secondary" onclick="clearProductForm()">TEMİZLE</button>
+</div>
+
+<div class="panel">
+<h2>ÜRÜNLERİ YÖNET</h2>
+<div id="adminProducts">Yükleniyor...</div>
+</div>
+
+<div class="panel">
+<h2>ANA SAYFA GÖRSELLERİ</h2>
+<input id="bannerId" type="hidden">
+<label>Başlık</label>
+<input id="bTitle" placeholder="Örn: NEW DROP">
+<label>Alt yazı</label>
+<input id="bSubtitle" placeholder="Yeni koleksiyonu keşfet">
+<label>Görsel</label>
+<input id="bImage" type="file" accept="image/*">
+<button class="btn" onclick="saveBanner()">GÖRSELİ KAYDET</button>
+<button class="secondary" onclick="clearBannerForm()">TEMİZLE</button>
+</div>
+
+<div class="panel">
+<h2>ANA SAYFA GÖRSELLERİNİ YÖNET</h2>
+<div id="adminBanners">Yükleniyor...</div>
+</div>
+</section>
+
+<div id="cart">
+<button class="secondary" onclick="closeCart()">KAPAT ✕</button>
+<h2 style="margin:25px 0">SEPETİM</h2>
+<div id="cartItems"></div>
+<h3 id="cartTotal" style="margin:20px 0">Toplam: 0 TL</h3>
+<p style="color:#aaa;font-size:12px">Bu sürümde sepet tarayıcı üzerinde çalışır. Online ödeme ve sipariş sistemi henüz eklenmemiştir.</p>
+</div>
+
+<div id="notice"></div>
+<footer>DRIPFAM © 2026 — NOT FOR EVERYONE.</footer>
+
+<script>
+const SUPABASE_URL = "https://suezfnogubnnvfshclqv.supabase.co";
+const SUPABASE_KEY = "sb_publishable_WpRT7sRwCqQJYBDvYfu1Lw_x1AeQ148";
+
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let products = [];
+let banners = [];
+let cart = [];
+let currentUser = null;
+
+function notice(message){
+ const n=document.getElementById("notice");
+ n.textContent=message;
+ n.style.display="block";
+ setTimeout(()=>n.style.display="none",3500);
+}
+
+function showStore(){
+ document.getElementById("store").style.display="block";
+ document.getElementById("login").style.display="none";
+ document.getElementById("admin").style.display="none";
+ history.replaceState(null,"",location.pathname);
+}
+
+function showLogin(){
+ document.getElementById("store").style.display="none";
+ document.getElementById("login").style.display="block";
+ document.getElementById("admin").style.display="none";
+}
+
+function showAdmin(){
+ document.getElementById("store").style.display="none";
+ document.getElementById("login").style.display="none";
+ document.getElementById("admin").style.display="block";
+ loadAdmin();
+}
+
+async function loadProducts(){
+ const {data,error}=await db.from("products").select("*").eq("is_active",true).order("created_at",{ascending:false});
+ if(error){notice("Ürünler yüklenemedi: "+error.message);return;}
+ products=data||[];
+ renderProducts();
+}
+
+function renderProducts(){
+ const list=document.getElementById("productList");
+ if(!products.length){list.innerHTML="<p>Henüz ürün eklenmemiş.</p>";return;}
+ list.innerHTML=products.map(p=>`
+ <article class="product">
+ <img src="${safe(p.image_url||"")}" alt="${safe(p.name)}" onerror="this.style.display='none'">
+ <h3>${safe(p.name)}</h3>
+ <p>${Number(p.price).toLocaleString("tr-TR")} TL</p>
+ <button class="btn" onclick="addCart('${p.id}')">SEPETE EKLE</button>
+ </article>`).join("");
+}
+
+async function loadBanners(){
+ const {data,error}=await db.from("homepage_banners").select("*").eq("is_active",true).order("sort_order");
+ if(error)return;
+ banners=data||[];
+ renderBanners();
+}
+
+function renderBanners(){
+ const area=document.getElementById("banners");
+ area.innerHTML=banners.map(b=>`
+ <div class="banner" style="background-image:linear-gradient(0deg,#000b,transparent),url('${safe(b.image_url||"")}')">
+ <h3>${safe(b.title||"DRIPFAM")}</h3><p>${safe(b.subtitle||"")}</p>
+ </div>`).join("");
+}
+
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function addCart(id){
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+ cart.push(p);
+ document.getElementById("cartCount").textContent=cart.length;
+ notice("Sepete eklendi.");
+}
+
+function openCart(){
+ document.getElementById("cart").style.display="block";
+ renderCart();
+}
+function closeCart(){document.getElementById("cart").style.display="none";}
+
+function renderCart(){
+ document.getElementById("cartItems").innerHTML=cart.map((p,i)=>`
+ <div class="cart-line">${safe(p.name)} — ${Number(p.price).toLocaleString("tr-TR")} TL
+ <button class="danger" onclick="removeCart(${i})">Sil</button></div>`).join("");
+ const total=cart.reduce((s,p)=>s+Number(p.price),0);
+ document.getElementById("cartTotal").textContent="Toplam: "+total.toLocaleString("tr-TR")+" TL";
+}
+function removeCart(i){
+ cart.splice(i,1);
+ document.getElementById("cartCount").textContent=cart.length;
+ renderCart();
+}
+
+async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ if(!email||!password){notice("E-posta ve şifre gir.");return;}
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){notice("Giriş başarısız: "+error.message);return;}
+ currentUser=data.user;
+ await checkAdmin();
+}
+
+async function checkAdmin(){
+ if(!currentUser){showLogin();return;}
+ const {data,error}=await db.from("admin_users").select("user_id").eq("user_id",currentUser.id).maybeSingle();
+ if(error||!data){
+  await db.auth.signOut();
+  currentUser=null;
+  showLogin();
+  notice("Bu hesap yönetici değil.");
+  return;
+ }
+ showAdmin();
+}
+
+async function logout(){
+ await db.auth.signOut();
+ currentUser=null;
+ showStore();
+ notice("Çıkış yapıldı.");
+}
+
+async function uploadImage(file){
+ if(!file)return null;
+ if(!file.type.startsWith("image/"))throw new Error("Lütfen görsel dosyası seç.");
+ if(file.size>5*1024*1024)throw new Error("Görsel 5 MB'dan küçük olmalı.");
+ const ext=file.name.split(".").pop().replace(/[^a-zA-Z0-9]/g,"");
+ const path=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
+ const {error}=await db.storage.from("products").upload(path,file,{upsert:false});
+ if(error)throw error;
+ const {data}=db.storage.from("products").getPublicUrl(path);
+ return data.publicUrl;
+}
+
+async function saveProduct(){
+ try{
+  const id=document.getElementById("productId").value;
+  const name=document.getElementById("pName").value.trim();
+  const price=Number(document.getElementById("pPrice").value);
+  if(!name||!price||price<0){notice("Ürün adı ve geçerli fiyat gir.");return;}
+  const item={
+   name,
+   description:document.getElementById("pDescription").value,
+   price,
+   category:document.getElementById("pCategory").value,
+   sizes:document.getElementById("pSizes").value.split(",").map(x=>x.trim()).filter(Boolean),
+   is_active:true
+  };
+  const file=document.getElementById("pImage").files[0];
+  if(file)item.image_url=await uploadImage(file);
+  if(id){
+   const {error}=await db.from("products").update(item).eq("id",id);
+   if(error)throw error;
+  }else{
+   const {error}=await db.from("products").insert(item);
+   if(error)throw error;
+  }
+  notice("Ürün kaydedildi.");
+  clearProductForm();
+  await loadAdmin();
+  await loadProducts();
+ }catch(e){notice("Hata: "+e.message);}
+}
+
+function clearProductForm(){
+ ["productId","pName","pDescription","pPrice","pSizes","pImage"].forEach(id=>document.getElementById(id).value="");
+}
+
+function editProduct(id){
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+ document.getElementById("productId").value=p.id;
+ document.getElementById("pName").value=p.name||"";
+ document.getElementById("pDescription").value=p.description||"";
+ document.getElementById("pPrice").value=p.price||"";
+ document.getElementById("pCategory").value=p.category||"T-shirt";
+ document.getElementById("pSizes").value=(p.sizes||[]).join(",");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function deleteProduct(id){
+ if(!confirm("Bu ürünü silmek istiyor musun?"))return;
+ const {error}=await db.from("products").delete().eq("id",id);
+ if(error){notice(error.message);return;}
+ notice("Ürün silindi.");
+ await loadAdmin();
+ await loadProducts();
+}
+
+async function loadAdmin(){
+ const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
+ if(error){notice(error.message);return;}
+ const all=data||[];
+ document.getElementById("adminProducts").innerHTML=all.map(p=>`
+ <div class="admin-item">
+ <b>${safe(p.name)}</b> — ${Number(p.price).toLocaleString("tr-TR")} TL
+ <p style="color:#aaa">${p.is_active?"Yayında":"Gizli"}</p>
+ <button class="secondary" onclick="editProduct('${p.id}')">DÜZENLE</button>
+ <button class="danger" onclick="deleteProduct('${p.id}')">SİL</button>
+ <button class="secondary" onclick="toggleProduct('${p.id}',${!p.is_active})">${p.is_active?"GİZLE":"YAYINLA"}</button>
+ </div>`).join("")||"Henüz ürün yok.";
+
+ const {data:bd,error:be}=await db.from("homepage_banners").select("*").order("sort_order");
+ if(be){notice(be.message);return;}
+ document.getElementById("adminBanners").innerHTML=(bd||[]).map(b=>`
+ <div class="admin-item">
+ <b>${safe(b.title||"Başlıksız görsel")}</b>
+ <p>${b.is_active?"Yayında":"Gizli"}</p>
+ <button class="secondary" onclick="editBanner('${b.id}')">DÜZENLE</button>
+ <button class="danger" onclick="deleteBanner('${b.id}')">SİL</button>
+ <button class="secondary" onclick="toggleBanner('${b.id}',${!b.is_active})">${b.is_active?"GİZLE":"YAYINLA"}</button>
+ </div>`).join("")||"Henüz görsel yok.";
+}
+
+async function toggleProduct(id,value){
+ const {error}=await db.from("products").update({is_active:value}).eq("id",id);
+ if(error){notice(error.message);return;}
+ await loadAdmin();await loadProducts();
+}
+
+async function saveBanner(){
+ try{
+  const id=document.getElementById("bannerId").value;
+  const item={
+   title:document.getElementById("bTitle").value,
+   subtitle:document.getElementById("bSubtitle").value,
+   is_active:true
+  };
+  const file=document.getElementById("bImage").files[0];
+  if(file)item.image_url=await uploadImage(file);
+  if(!id&&!item.image_url){notice("Yeni görsel için fotoğraf seç.");return;}
+  if(id){
+   const {error}=await db.from("homepage_banners").update(item).eq("id",id);
+   if(error)throw error;
+  }else{
+   const {error}=await db.from("homepage_banners").insert(item);
+   if(error)throw error;
+  }
+  notice("Ana sayfa görseli kaydedildi.");
+  clearBannerForm();
+  await loadAdmin();await loadBanners();
+ }catch(e){notice("Hata: "+e.message);}
+}
+
+function clearBannerForm(){
+ ["bannerId","bTitle","bSubtitle","bImage"].forEach(id=>document.getElementById(id).value="");
+}
+
+async function editBanner(id){
+ const {data,error}=await db.from("homepage_banners").select("*").eq("id",id).single();
+ if(error){notice(error.message);return;}
+ document.getElementById("bannerId").value=data.id;
+ document.getElementById("bTitle").value=data.title||"";
+ document.getElementById("bSubtitle").value=data.subtitle||"";
+ window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
+
+async function deleteBanner(id){
+ if(!confirm("Bu görseli silmek istiyor musun?"))return;
+ const {error}=await db.from("homepage_banners").delete().eq("id",id);
+ if(error){notice(error.message);return;}
+ await loadAdmin();await loadBanners();
+}
+
+async function toggleBanner(id,value){
+ const {error}=await db.from("homepage_banners").update({is_active:value}).eq("id",id);
+ if(error){notice(error.message);return;}
+ await loadAdmin();await loadBanners();
+}
+
+async function start(){
+ await loadProducts();
+ await loadBanners();
+ const {data}=await db.auth.getSession();
+ if(data.session){
+  currentUser=data.session.user;
+  if(location.hash==="#admin")await checkAdmin();
+ }
+ if(location.hash==="#admin"&&!data.session)showLogin();
+}
+
+start();
+</script>
+</body>
+</html>
