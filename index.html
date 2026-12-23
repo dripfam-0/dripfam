@@ -6,483 +6,286 @@
 <title>DRIPFAM | Streetwear</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#090909;--panel:#141414;--muted:#888;--yellow:#f5d328;--white:#f5f5f5}
+:root{--bg:#0b0b0b;--panel:#151515;--text:#f4f1e9;--muted:#999;--yellow:#e5ff00;--line:#292929}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-header{height:72px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #242424;position:sticky;top:0;background:#090909ed;z-index:10}
-.logo{font-size:27px;font-weight:1000;letter-spacing:-1.5px;color:white;text-decoration:none}
+header{height:70px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b0b0bf2;z-index:10}
+.logo{font-size:27px;font-weight:1000;letter-spacing:-2px;color:white;text-decoration:none}
 .logo span{color:var(--yellow)}
-.header-actions{display:flex;gap:10px;align-items:center}
-.btn{border:0;padding:12px 17px;font-weight:800;background:var(--yellow);color:#080808;border-radius:3px}
-.btn.dark{background:#252525;color:white}
-.btn.outline{background:transparent;border:1px solid #555;color:white}
-#adminReturn{display:none}
-main{max-width:1400px;margin:auto;padding:0 5%}
-.hero{padding:50px 0 28px}
-.hero h1{font-size:clamp(38px,7vw,76px);line-height:.95;margin:0 0 15px;font-weight:1000;letter-spacing:-3px}
-.hero h1 span{color:var(--yellow)}
-.hero p{color:#aaa;max-width:550px;line-height:1.6}
-.section-title{font-size:25px;font-weight:900;margin:38px 0 18px}
-.campaigns{display:flex;gap:14px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
-.campaign{position:relative;flex:0 0 min(78vw,430px);height:230px;background:#191919;scroll-snap-align:start;overflow:hidden;border-radius:5px}
-.campaign img{width:100%;height:100%;object-fit:cover}
-.campaign .campaign-text{position:absolute;bottom:0;left:0;right:0;padding:25px;background:linear-gradient(transparent,#000d)}
-.campaign h3{margin:0 0 6px;font-size:23px}
-.campaign p{margin:0;color:#ddd}
-.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;padding-bottom:70px}
+.nav{display:flex;gap:18px;align-items:center}
+.nav button{background:none;color:white;border:0;font-weight:bold}
+.primary{background:var(--yellow)!important;color:#080808!important;border:0;padding:13px 18px;font-weight:900}
+.secondary{background:#222;color:white;border:1px solid #444;padding:12px 16px}
+main{max-width:1250px;margin:auto;padding:25px 5%}
+.hero{min-height:390px;background:linear-gradient(90deg,#000d,#0002),url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:end;padding:35px;margin-bottom:35px}
+.hero h1{font-size:clamp(42px,8vw,90px);line-height:.85;margin:0 0 15px;font-weight:1000;letter-spacing:-5px}
+.hero p{color:#ddd}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:30px 0 18px}
+.section-title h2{font-size:26px;margin:0}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
 .product{background:var(--panel);cursor:pointer;min-width:0}
-.product img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#222}
+.product img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#222;display:block}
 .product-info{padding:13px}
 .product-info h3{font-size:15px;margin:0 0 8px}
-.price{font-weight:900;color:var(--yellow);margin-bottom:12px}
-.product-info button{width:100%}
-.empty{color:#777;padding:25px 0}
-footer{border-top:1px solid #242424;padding:30px 5%;color:#777;text-align:center;font-size:12px}
-.modal{display:none;position:fixed;inset:0;background:#000d;z-index:30;overflow:auto;padding:20px}
-.modal-content{background:#111;max-width:850px;margin:30px auto;padding:22px;border:1px solid #333;border-radius:5px}
-.modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.close{background:none;color:white;border:0;font-size:28px}
-.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:15px}
-.detail-main{width:100%;aspect-ratio:3/4;object-fit:cover;background:#222}
-.thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:10px}
-.thumbs img{width:65px;height:75px;object-fit:cover;cursor:pointer;border:1px solid #444}
-.detail-description{color:#bbb;line-height:1.6;white-space:pre-wrap}
-.description-images img{width:100%;margin-top:12px}
-.field{margin:13px 0}
-.field label{display:block;margin-bottom:7px;font-size:13px;color:#ccc;font-weight:700}
-.field input,.field textarea,.field select{width:100%;background:#202020;border:1px solid #444;color:white;padding:12px;border-radius:3px}
-.field textarea{min-height:90px;resize:vertical}
-.admin-wrap{display:none;padding:30px 5%;max-width:1200px;margin:auto}
-.admin-wrap h1{font-size:30px}
-.admin-box{background:#141414;padding:20px;margin:18px 0;border:1px solid #292929}
+.price{font-weight:900;color:var(--yellow)}
+.campaigns{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.campaign{position:relative;min-height:180px;background:#222;overflow:hidden}
+.campaign img{width:100%;height:220px;object-fit:cover;display:block}
+.campaign div{padding:12px}
+input,textarea,select{width:100%;background:#101010;color:white;border:1px solid #383838;padding:12px;margin:6px 0 13px;outline:none}
+textarea{min-height:90px;resize:vertical}
+label{font-size:13px;color:#bbb}
+.panel{background:var(--panel);border:1px solid var(--line);padding:20px;margin:20px 0}
+.hidden{display:none!important}
+.admin-wrap{max-width:1000px;margin:auto}
 .admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.admin-list-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #333}
-.admin-list-item img{width:60px;height:65px;object-fit:cover;background:#222}
-.admin-list-item .item-info{flex:1;min-width:0}
-.admin-list-item p{margin:5px 0;color:#999;font-size:12px}
-.small-btn{padding:8px 10px;border:0;margin:3px;font-weight:700}
-.delete{background:#8d2929;color:white}
-.edit{background:#333;color:white}
-.existing-images{display:flex;gap:8px;flex-wrap:wrap}
-.existing-images img{width:65px;height:75px;object-fit:cover}
-.status{color:var(--yellow);font-size:13px;min-height:18px}
-.cart-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #333}
-@media(max-width:850px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:550px){
- header{padding:0 4%;height:62px}.logo{font-size:22px}
- .header-actions .btn{padding:10px;font-size:12px}
- main{padding:0 4%}.hero{padding-top:35px}
- .detail-grid,.admin-grid{grid-template-columns:1fr}
- .modal{padding:8px}.modal-content{margin:12px auto;padding:15px}
- .campaign{height:190px}
-}
+.admin-list{display:grid;gap:8px}
+.admin-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:#202020}
+.admin-item img{width:55px;height:65px;object-fit:cover}
+.admin-item button{padding:8px;margin:2px}
+.gallery{display:flex;gap:8px;overflow:auto;margin:10px 0}
+.gallery img{width:85px;height:100px;object-fit:cover}
+.modal{position:fixed;inset:0;background:#000d;z-index:30;display:none;align-items:center;justify-content:center;padding:15px}
+.modal-box{background:#151515;border:1px solid #333;width:min(650px,100%);max-height:90vh;overflow:auto;padding:20px}
+.modal-box img{max-width:100%;max-height:420px;object-fit:contain}
+.close{float:right;background:none;color:white;border:0;font-size:25px}
+.cart-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #333}
+footer{text-align:center;color:#777;padding:35px;border-top:1px solid var(--line);margin-top:50px}
+.status{font-size:13px;color:var(--yellow);min-height:18px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.filters input,.filters select{max-width:220px;margin:0}
+.cart-controls{display:flex;align-items:center;gap:8px;margin-top:8px}
+.cart-controls button{min-width:32px;padding:6px 10px}
+.image-tile{position:relative;flex:0 0 auto}
+.image-tile button{display:block;width:100%;margin-top:4px;padding:6px;background:#292929;color:white;border:1px solid #444}
+.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.stat{background:#202020;padding:14px;border:1px solid #333}
+.stat strong{display:block;font-size:23px;color:var(--yellow)}
+@media(max-width:430px){.admin-stats{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){.products{grid-template-columns:repeat(2,1fr)}.admin-grid{grid-template-columns:1fr}.hero{min-height:300px}.hero h1{letter-spacing:-3px}.campaigns{grid-template-columns:1fr}}
+@media(max-width:430px){header{padding:0 15px}.logo{font-size:23px}.nav{gap:8px}.nav button{font-size:12px}main{padding:18px 15px}.products{gap:9px}.product-info{padding:9px}}
 </style>
 </head>
 <body>
-
 <header>
 <a class="logo" href="#" onclick="showStore();return false">DRIP<span>FAM</span></a>
-<div class="header-actions">
-<button class="btn dark" onclick="openCart()">🛒 SEPET <span id="cartCount">0</span></button>
-<button class="btn outline" id="adminReturn" onclick="goAdmin()">YÖNETİM</button>
+<div class="nav">
+<button onclick="showStore()">MAĞAZA</button>
+<button onclick="openCart()">SEPET (<span id="cartCount">0</span>)</button>
+<button id="adminReturn" class="hidden" onclick="goAdmin()">YÖNETİM</button>
 </div>
 </header>
-
 <main id="store">
-<section class="hero">
-<h1>OWN YOUR<br><span>STYLE.</span></h1>
-<p>Tarzını ortaya koy. Sokak kültüründen ilham alan DRIPFAM koleksiyonunu keşfet.</p>
+<section class="hero"><div>
+<h1>OWN<br>YOUR<br>STYLE.</h1>
+<p>STREETWEAR FOR THE NEXT GENERATION.</p>
+<button class="primary" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">KOLEKSİYONU KEŞFET</button>
+</div></section>
+<section id="campaignSection" class="hidden">
+<div class="section-title"><h2>CAMPAIGNS</h2></div><div class="campaigns" id="campaigns"></div>
 </section>
-
-<section>
-<h2 class="section-title">KAMPANYALAR</h2>
-<div class="campaigns" id="campaigns">
-<div class="empty">Kampanyalar yükleniyor...</div>
+<section id="productsSection">
+<div class="section-title"><h2>SON KOLEKSİYON</h2></div>
+<div class="filters">
+<input id="search" placeholder="Ürün ara..." oninput="renderProducts()">
+<select id="categoryFilter" onchange="renderProducts()">
+<option value="">Tüm kategoriler</option><option value="Tişört">Tişört</option><option value="Hoodie">Hoodie</option><option value="Pantolon">Pantolon</option><option value="Aksesuar">Aksesuar</option>
+</select>
+<select id="sortFilter" onchange="renderProducts()"><option value="new">En yeni</option><option value="low">Fiyat: Artan</option><option value="high">Fiyat: Azalan</option></select>
+</div><div class="products" id="products"><p>Ürünler yükleniyor...</p></div>
+</section></main>
+<section id="admin" class="hidden admin-wrap" style="padding:25px 5%">
+<div class="section-title"><h2>DRIPFAM YÖNETİM</h2><button class="secondary" onclick="showStore()">MAĞAZAYI GÖR</button></div>
+<div id="loginPanel" class="panel">
+<h3>Yönetici girişi</h3><label>E-posta</label><input id="loginEmail" type="email" autocomplete="username">
+<label>Şifre</label><input id="loginPassword" type="password" autocomplete="current-password">
+<button class="primary" onclick="login()">GİRİŞ YAP</button><p class="status" id="loginStatus"></p>
 </div>
-</section>
-
-<section>
-<h2 class="section-title">KOLEKSİYON</h2>
-<div class="products" id="products">
-<div class="empty">Ürünler yükleniyor...</div>
+<div id="adminContent" class="hidden">
+<div class="admin-stats">
+<div class="stat">Toplam ürün<strong id="statProducts">—</strong></div>
+<div class="stat">Yayındaki ürün<strong id="statActive">—</strong></div>
+<div class="stat">Kampanya<strong id="statBanners">—</strong></div>
 </div>
-</section>
-</main>
-
-<section class="admin-wrap" id="adminPanel">
-<h1>DRIPFAM <span style="color:var(--yellow)">YÖNETİM</span></h1>
-<div style="display:flex;gap:10px;flex-wrap:wrap">
-<button class="btn dark" onclick="showStore()">MAĞAZAYI GÖR</button>
-<button class="btn outline" onclick="logout()">ÇIKIŞ YAP</button>
+<div class="panel"><button class="secondary" onclick="logout()">ÇIKIŞ YAP</button><h3>Ürün yönetimi</h3>
+<input type="hidden" id="editId"><label>Ürün adı</label><input id="pName" placeholder="Ürün adı">
+<label>Açıklama</label><textarea id="pDescription" placeholder="Ürün açıklaması"></textarea>
+<label>Fiyat (₺)</label><input id="pPrice" type="number" min="0" step="0.01">
+<label>Kategori</label><select id="pCategory"><option value="Tişört">Tişört</option><option value="Hoodie">Hoodie</option><option value="Pantolon">Pantolon</option><option value="Aksesuar">Aksesuar</option></select>
+<label>Bedenler (virgülle ayır)</label><input id="pSizes" placeholder="S, M, L, XL">
+<label>Ürün fotoğrafları (birden fazla seçebilirsin)</label><input id="pImages" type="file" accept="image/*" multiple>
+<label>Açıklama fotoğrafları (isteğe bağlı)</label><input id="pDescriptionImages" type="file" accept="image/*" multiple>
+<label><input id="pActive" type="checkbox" checked style="width:auto"> Ürün mağazada görünsün</label>
+<label>Mevcut ürün fotoğrafları</label><div class="gallery" id="existingImages"></div>
+<label>Açıklama fotoğrafları</label><div class="gallery" id="existingDescriptionImages"></div><button class="primary" onclick="saveProduct()">ÜRÜNÜ KAYDET</button><button class="secondary" onclick="clearProductForm()">TEMİZLE</button><p class="status" id="productStatus"></p>
 </div>
-
-<div class="admin-box" id="loginBox" style="display:none">
-<h2>Yönetici Girişi</h2>
-<div class="field"><label>E-posta</label><input id="loginEmail" type="email" autocomplete="username"></div>
-<div class="field"><label>Şifre</label><input id="loginPassword" type="password" autocomplete="current-password"></div>
-<button class="btn" onclick="login()">GİRİŞ YAP</button>
-<p class="status" id="loginStatus"></p>
-</div>
-
-<div id="adminContent" style="display:none">
-<div class="admin-box">
-<h2 id="productFormTitle">Ürün Ekle</h2>
-<input type="hidden" id="productId">
-<div class="admin-grid">
-<div class="field"><label>Ürün adı</label><input id="pName" placeholder="Örn. DRIPFAM Hoodie"></div>
-<div class="field"><label>Fiyat (TL)</label><input id="pPrice" type="number" min="0" step="0.01"></div>
-<div class="field"><label>Kategori</label>
-<select id="pCategory">
-<option>Hoodie</option><option>T-Shirt</option><option>Pantolon</option><option>Tracksuit</option><option>Cargo</option><option>Diğer</option>
-</select></div>
-<div class="field"><label>Bedenler (virgülle ayır)</label><input id="pSizes" placeholder="S, M, L, XL"></div>
-</div>
-<div class="field"><label>Ürün açıklaması</label><textarea id="pDescription"></textarea></div>
-
-<div class="field">
-<label>Ürün fotoğrafları (birden fazla seçebilirsin)</label>
-<input id="pImages" type="file" accept="image/*" multiple>
-<div class="existing-images" id="existingProductImages"></div>
-</div>
-
-<div class="field">
-<label>Açıklama görselleri (birden fazla seçebilirsin)</label>
-<input id="pDescriptionImages" type="file" accept="image/*" multiple>
-<div class="existing-images" id="existingDescriptionImages"></div>
-</div>
-
-<div class="field">
-<label><input type="checkbox" id="pActive" checked style="width:auto"> Ürün mağazada yayınlansın</label>
-</div>
-<button class="btn" onclick="saveProduct()">ÜRÜNÜ KAYDET</button>
-<button class="btn dark" onclick="resetProductForm()">TEMİZLE</button>
-<p class="status" id="productStatus"></p>
-</div>
-
-<div class="admin-box">
-<h2>Ürünler</h2>
-<div id="adminProducts">Yükleniyor...</div>
-</div>
-
-<div class="admin-box">
-<h2>Ana Sayfa Kampanyası Ekle</h2>
-<div class="field"><label>Başlık</label><input id="bTitle"></div>
-<div class="field"><label>Alt yazı</label><input id="bSubtitle"></div>
-<div class="field"><label>Kampanya görseli</label><input id="bImage" type="file" accept="image/*"></div>
-<div class="field"><label>Sıralama</label><input id="bOrder" type="number" value="0"></div>
-<button class="btn" onclick="saveBanner()">KAMPANYAYI EKLE</button>
-<p class="status" id="bannerStatus"></p>
-</div>
-
-<div class="admin-box">
-<h2>Kampanyaları Yönet</h2>
-<div id="adminBanners">Yükleniyor...</div>
-</div>
-</div>
-</section>
-
-<div class="modal" id="detailModal">
-<div class="modal-content">
-<div class="modal-top"><h2>ÜRÜN DETAYI</h2><button class="close" onclick="closeModal('detailModal')">×</button></div>
-<div id="detailContent"></div>
-</div>
-</div>
-
-<div class="modal" id="cartModal">
-<div class="modal-content">
-<div class="modal-top"><h2>🛒 SEPETİM</h2><button class="close" onclick="closeModal('cartModal')">×</button></div>
-<div id="cartItems"></div>
-<h3 id="cartTotal"></h3>
-<p style="color:#999;font-size:12px">Bu sürümde sepet tarayıcıda tutulur. Online ödeme henüz etkin değildir.</p>
-</div>
-</div>
-
-<footer>DRIPFAM © 2026 — STREET CULTURE.</footer>
-
+<div class="panel"><h3>Mevcut ürünler</h3><div class="admin-list" id="adminProducts"></div></div>
+<div class="panel"><h3>Ana sayfa kampanyaları</h3>
+<label>Kampanya başlığı</label><input id="bTitle" placeholder="Kampanya başlığı">
+<label>Alt başlık</label><input id="bSubtitle" placeholder="Kampanya açıklaması">
+<label>Kampanya görseli</label><input id="bImage" type="file" accept="image/*">
+<label>Sıralama</label><input id="bOrder" type="number" value="0">
+<label><input id="bActive" type="checkbox" checked style="width:auto"> Yayında</label>
+<button class="primary" onclick="saveBanner()">KAMPANYAYI KAYDET</button><p class="status" id="bannerStatus"></p><div class="admin-list" id="adminBanners"></div>
+</div></div></section>
+<div class="modal" id="productModal"><div class="modal-box"><button class="close" onclick="closeModal('productModal')">×</button><div id="productDetail"></div></div></div>
+<div class="modal" id="cartModal"><div class="modal-box"><button class="close" onclick="closeModal('cartModal')">×</button><h2>SEPETİM</h2><div id="cartItems"></div><h3 id="cartTotal"></h3><hr><h3>Ödeme seçenekleri</h3><p style="color:#aaa">Ödeme altyapısı henüz etkinleştirilmedi. Bu sürümde ödeme alınmaz ve sipariş oluşturulmaz.</p><button class="secondary" disabled>Kredi / banka kartı — Yakında</button><button class="secondary" disabled>Havale / EFT — Yakında</button><button class="secondary" disabled>Kapıda ödeme — Yakında</button></div></div>
+<footer>DRIPFAM © 2026 — OWN YOUR STYLE.</footer>
 <script>
 const SUPABASE_URL = "https://suezfnogubnnvfshclqv.supabase.co";
 const SUPABASE_KEY = "sb_publishable_WpRT7sRwCqQJYBDvYfu1Lw_x1AeQ148";
+if(!window.supabase){document.body.innerHTML="<p style=\"padding:24px;color:white\">Supabase kitaplığı yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.</p>";throw new Error("Supabase CDN yüklenemedi.");}
 const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
-let currentUser=null;
-let isAdmin=false;
-let products=[];
-let banners=[];
-let cart=[];
-let editingProduct=null;
-
+let products=[],banners=[],cart=JSON.parse(localStorage.getItem("dripfam_cart")||"[]"),isAdmin=false,currentProductImages=[],currentDescriptionImages=[];
 const $=id=>document.getElementById(id);
 const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=value=>Number(value||0).toLocaleString("tr-TR",{style:"currency",currency:"TRY"});
-const safeImage=url=>String(url||"").replace(/"/g,"%22");
-
 function showStore(){
- $("store").style.display="block";
- $("adminPanel").style.display="none";
- $("adminReturn").style.display=isAdmin?"inline-block":"none";
- history.replaceState(null,"",location.pathname+location.search);
- window.scrollTo(0,0);
+ $("store").classList.remove("hidden");$("admin").classList.add("hidden");
+ $("adminReturn").classList.toggle("hidden",!isAdmin);
+ if(location.hash==="#admin")history.replaceState(null,"",location.pathname+location.search);
 }
-
-function showAdmin(){
- $("store").style.display="none";
- $("adminPanel").style.display="block";
- $("adminReturn").style.display="none";
- window.scrollTo(0,0);
+function goAdmin(){
+ $("store").classList.add("hidden");$("admin").classList.remove("hidden");$("adminReturn").classList.add("hidden");checkAdmin();
 }
-
 async function checkAdmin(){
- const {data,error}=await db.from("admin_users").select("user_id").eq("user_id",currentUser.id).maybeSingle();
- isAdmin=!!data&&!error;
- $("adminReturn").style.display=isAdmin?"inline-block":"none";
- if(!isAdmin){
-  $("loginBox").style.display="block";
-  $("adminContent").style.display="none";
-  $("loginStatus").textContent="Bu hesap yönetici olarak yetkilendirilmemiş.";
-  return false;
- }
- $("loginBox").style.display="none";
- $("adminContent").style.display="block";
- await loadAdmin();
- return true;
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){isAdmin=false;$("loginPanel").classList.remove("hidden");$("adminContent").classList.add("hidden");return;}
+ const {data,error}=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
+ if(error||!data){isAdmin=false;await db.auth.signOut();$("loginPanel").classList.remove("hidden");$("adminContent").classList.add("hidden");$("loginStatus").textContent="Bu hesap yönetici yetkisine sahip değil.";return;}
+ isAdmin=true;$("loginPanel").classList.add("hidden");$("adminContent").classList.remove("hidden");loadAdmin();
 }
-
-async function goAdmin(){
- showAdmin();
- if(!currentUser){
-  $("loginBox").style.display="block";
-  $("adminContent").style.display="none";
-  return;
- }
- const ok=await checkAdmin();
- if(ok)showAdmin();
-}
-
 async function login(){
- const email=$("loginEmail").value.trim();
- const password=$("loginPassword").value;
  $("loginStatus").textContent="Giriş yapılıyor...";
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error){$("loginStatus").textContent="Giriş başarısız: "+error.message;return}
- currentUser=data.user;
- const ok=await checkAdmin();
- if(ok)showAdmin();
+ const {error}=await db.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});
+ if(error){$("loginStatus").textContent=error.message;return;}await checkAdmin();
 }
-
-async function logout(){
- await db.auth.signOut();
- currentUser=null;isAdmin=false;
- $("adminReturn").style.display="none";
- $("loginPassword").value="";
- $("loginStatus").textContent="";
- showStore();
+async function logout(){await db.auth.signOut();isAdmin=false;goAdmin();}
+async function loadProducts(){
+ const {data,error}=await db.from("products").select("*").eq("is_active",true).order("created_at",{ascending:false});
+ if(error){$("products").innerHTML="<p>Ürünler yüklenemedi: "+escapeHTML(error.message)+"</p>";return;}
+ products=data||[];renderProducts();
 }
-
-async function uploadImages(files){
- const urls=[];
- for(const file of Array.from(files||[])){
-  if(!file.type.startsWith("image/"))continue;
-  const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"");
-  const path=`${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-  const {error}=await db.storage.from("products").upload(path,file,{upsert:false});
-  if(error)throw error;
-  const {data}=db.storage.from("products").getPublicUrl(path);
-  urls.push(data.publicUrl);
- }
- return urls;
+async function loadBanners(){
+ const {data,error}=await db.from("homepage_banners").select("*").eq("is_active",true).order("sort_order");
+ if(error)return;banners=data||[];$("campaignSection").classList.toggle("hidden",!banners.length);
+ $("campaigns").innerHTML=banners.map(b=>`<article class="campaign"><img src="${escapeHTML(b.image_url)}" alt="${escapeHTML(b.title)}"><div><h3>${escapeHTML(b.title)}</h3><p>${escapeHTML(b.subtitle||"")}</p></div></article>`).join("");
 }
-
-async function loadStore(){
- const [p,b]=await Promise.all([
-  db.from("products").select("*").eq("is_active",true).order("created_at",{ascending:false}),
-  db.from("homepage_banners").select("*").eq("is_active",true).order("sort_order",{ascending:true})
- ]);
- if(p.error){$("products").innerHTML='<p class="empty">Ürünler yüklenemedi.</p>';return}
- products=p.data||[];
- banners=b.data||[];
- renderProducts();
- renderBanners();
-}
-
-function productImages(p){
- if(Array.isArray(p.image_urls)&&p.image_urls.length)return p.image_urls;
- return p.image_url?[p.image_url]:[];
-}
-
+function getImages(p){if(Array.isArray(p.image_urls)&&p.image_urls.length)return p.image_urls;return p.image_url?[p.image_url]:[];}
 function renderProducts(){
- if(!products.length){$("products").innerHTML='<p class="empty">Henüz ürün eklenmemiş.</p>';return}
- $("products").innerHTML=products.map(p=>{
-  const imgs=productImages(p);
-  const first=imgs[0]||"";
-  return `<article class="product" onclick="openProduct('${p.id}')">
-   <img src="${safeImage(first)}" alt="${escapeHTML(p.name)}" loading="lazy">
-   <div class="product-info">
-    <h3>${escapeHTML(p.name)}</h3>
-    <div class="price">${money(p.price)}</div>
-    <button class="btn" onclick="event.stopPropagation();addToCart('${p.id}')">🛒 SEPETE EKLE</button>
-   </div>
-  </article>`;
- }).join("");
+ let list=[...products];const search=$("search").value.toLowerCase(),category=$("categoryFilter").value,sort=$("sortFilter").value;
+ if(search)list=list.filter(p=>(p.name||"").toLowerCase().includes(search));if(category)list=list.filter(p=>p.category===category);
+ if(sort==="low")list.sort((a,b)=>Number(a.price)-Number(b.price));if(sort==="high")list.sort((a,b)=>Number(b.price)-Number(a.price));
+ if(!list.length){$("products").innerHTML="<p>Bu kategoride ürün bulunamadı.</p>";return;}
+ $("products").innerHTML=list.map(p=>{const img=getImages(p)[0]||"";return `<article class="product" onclick="openProduct('${p.id}')"><img src="${escapeHTML(img)}" alt="${escapeHTML(p.name)}"><div class="product-info"><h3>${escapeHTML(p.name)}</h3><div class="price">${money(p.price)}</div></div></article>`;}).join("");
 }
-
-function renderBanners(){
- if(!banners.length){$("campaigns").innerHTML='<p class="empty">Henüz kampanya bulunmuyor.</p>';return}
- $("campaigns").innerHTML=banners.map(b=>`
- <article class="campaign">
- <img src="${safeImage(b.image_url)}" alt="${escapeHTML(b.title)}" loading="lazy">
- <div class="campaign-text"><h3>${escapeHTML(b.title)}</h3><p>${escapeHTML(b.subtitle||"")}</p></div>
- </article>`).join("");
-}
-
 function openProduct(id){
- const p=products.find(x=>x.id===id);
- if(!p)return;
- const imgs=productImages(p);
- const main=imgs[0]||"";
- const descImgs=Array.isArray(p.description_images)?p.description_images:[];
- $("detailContent").innerHTML=`
- <div class="detail-grid">
-  <div>
-   <img class="detail-main" id="detailMainImage" src="${safeImage(main)}">
-   <div class="thumbs">${imgs.map(url=>`<img src="${safeImage(url)}" onclick="changeDetailImage(this.src)">`).join("")}</div>
-  </div>
-  <div>
-   <h2>${escapeHTML(p.name)}</h2>
-   <h2 style="color:var(--yellow)">${money(p.price)}</h2>
-   <p class="detail-description">${escapeHTML(p.description||"")}</p>
-   <p>Bedenler: ${escapeHTML((p.sizes||[]).join(", ")||"Belirtilmedi")}</p>
-   <button class="btn" onclick="addToCart('${p.id}');closeModal('detailModal')">🛒 SEPETE EKLE</button>
-  </div>
- </div>
- <div class="description-images">${descImgs.map(url=>`<img src="${safeImage(url)}" loading="lazy">`).join("")}</div>`;
- $("detailModal").style.display="block";
+ const p=products.find(x=>x.id===id);if(!p)return;const imgs=getImages(p);
+ $("productDetail").innerHTML=`<h2>${escapeHTML(p.name)}</h2><div class="gallery">${imgs.map(src=>`<img src="${escapeHTML(src)}" alt="">`).join("")}</div><h3 class="price">${money(p.price)}</h3><p>${escapeHTML(p.description||"")}</p><div class="gallery">${(p.description_images||[]).map(src=>`<img src="${escapeHTML(src)}" alt="Ürün açıklama fotoğrafı">`).join("")}</div><p><b>Bedenler:</b> ${escapeHTML((p.sizes||[]).join(", ")||"Belirtilmemiş")}</p><label>Beden seç</label><select id="chosenSize">${(p.sizes||["Standart"]).map(s=>`<option>${escapeHTML(s)}</option>`).join("")}</select><button class="primary" onclick="addToCart('${p.id}')">SEPETE EKLE</button>`;
+ $("productModal").style.display="flex";
 }
-
-function changeDetailImage(src){$("detailMainImage").src=src}
-function closeModal(id){$(id).style.display="none"}
-
+function saveCart(){localStorage.setItem("dripfam_cart",JSON.stringify(cart));}
 function addToCart(id){
- const p=products.find(x=>x.id===id);
- if(!p)return;
- const existing=cart.find(x=>x.id===id);
- if(existing)existing.quantity++;
- else cart.push({id:p.id,name:p.name,price:Number(p.price),quantity:1});
- renderCart();
+ const p=products.find(x=>x.id===id);if(!p)return;
+ const size=$("chosenSize")?.value||"Standart";
+ const found=cart.find(x=>x.id===p.id&&x.size===size);
+ if(found)found.quantity=(found.quantity||1)+1;
+ else cart.push({id:p.id,name:p.name,price:Number(p.price),size,quantity:1});
+ updateCartCount();closeModal("productModal");
 }
-
-function renderCart(){
- const count=cart.reduce((sum,x)=>sum+x.quantity,0);
- $("cartCount").textContent=count;
- if(!cart.length){
-  $("cartItems").innerHTML='<p class="empty">Sepetin şu anda boş.</p>';
-  $("cartTotal").textContent="";
-  return;
- }
- $("cartItems").innerHTML=cart.map(x=>`
- <div class="cart-row">
- <div><b>${escapeHTML(x.name)}</b><p>${money(x.price)} × ${x.quantity}</p></div>
- <div>
- <button class="small-btn edit" onclick="changeQuantity('${x.id}',-1)">−</button>
- <button class="small-btn edit" onclick="changeQuantity('${x.id}',1)">+</button>
- <button class="small-btn delete" onclick="removeCart('${x.id}')">Sil</button>
- </div></div>`).join("");
- const total=cart.reduce((sum,x)=>sum+x.price*x.quantity,0);
- $("cartTotal").textContent="Toplam: "+money(total);
+function updateCartCount(){
+ $("cartCount").textContent=cart.reduce((n,p)=>n+(p.quantity||1),0);saveCart();
 }
-
-function changeQuantity(id,amount){
- const item=cart.find(x=>x.id===id);
- if(!item)return;
- item.quantity+=amount;
- if(item.quantity<=0)cart=cart.filter(x=>x.id!==id);
- renderCart();
+function changeCartQuantity(i,delta){
+ if(!cart[i])return;cart[i].quantity=(cart[i].quantity||1)+delta;
+ if(cart[i].quantity<=0)cart.splice(i,1);
+ updateCartCount();openCart();
 }
-function removeCart(id){cart=cart.filter(x=>x.id!==id);renderCart()}
-function openCart(){renderCart();$("cartModal").style.display="block"}
+function openCart(){
+ $("cartItems").innerHTML=cart.length?cart.map((p,i)=>`<div class="cart-row"><div><b>${escapeHTML(p.name)}</b><br><small>Beden: ${escapeHTML(p.size)}</small><br>${money(p.price)} × ${p.quantity||1} = <b>${money(p.price*(p.quantity||1))}</b><div class="cart-controls"><button class="secondary" onclick="changeCartQuantity(${i},-1)">−</button><span>${p.quantity||1}</span><button class="secondary" onclick="changeCartQuantity(${i},1)">+</button><button class="secondary" onclick="removeCart(${i})">Sil</button></div></div></div>`).join(""):"<p>Sepetin boş.</p>";
+ $("cartTotal").textContent="Toplam: "+money(cart.reduce((s,p)=>s+p.price*(p.quantity||1),0));$("cartModal").style.display="flex";
+}
+function removeCart(i){cart.splice(i,1);updateCartCount();openCart();}
+function closeModal(id){$(id).style.display="none";}
+async function uploadImages(files){
+ const urls=[];for(const file of files){
+  if(!file.type.startsWith("image/"))throw new Error("Yalnızca görsel dosyası yükleyebilirsin.");
+  const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
+  const path=`${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+  const {error}=await db.storage.from("products").upload(path,file,{upsert:false});if(error)throw error;
+  const {data}=db.storage.from("products").getPublicUrl(path);urls.push(data.publicUrl);
+ }return urls;
+}
+async function loadAdmin(){
+ if(!isAdmin)return;const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
+ if(!error){$("statProducts").textContent=(data||[]).length;$("statActive").textContent=(data||[]).filter(p=>p.is_active).length;}
+ if(!error)$("adminProducts").innerHTML=(data||[]).map(p=>`<div class="admin-item"><img src="${escapeHTML(getImages(p)[0]||"")}" alt=""><div style="flex:1"><b>${escapeHTML(p.name)}</b><br>${money(p.price)}<br><small>${p.is_active?"Yayında":"Gizli"}</small></div><div><button class="secondary" onclick="editProduct('${p.id}')">Düzenle</button><button class="secondary" onclick="deleteProduct('${p.id}')">Sil</button></div></div>`).join("")||"<p>Henüz ürün yok.</p>";
+ const {data:bs}=await db.from("homepage_banners").select("*").order("sort_order");
+ $("statBanners").textContent=(bs||[]).length;
+ $("adminBanners").innerHTML=(bs||[]).map(b=>`<div class="admin-item"><div style="flex:1"><b>${escapeHTML(b.title)}</b><br><small>${b.is_active?"Yayında":"Gizli"}</small></div><button class="secondary" onclick="deleteBanner('${b.id}')">Sil</button></div>`).join("");
+}
+function clearProductForm(){
+ $("editId").value="";$("pName").value="";$("pDescription").value="";$("pPrice").value="";$("pSizes").value="";
+ $("pImages").value="";$("pDescriptionImages").value="";$("pActive").checked=true;$("existingImages").innerHTML="";$("existingDescriptionImages").innerHTML="";
+ currentProductImages=[];currentDescriptionImages=[];$("productStatus").textContent="";
+}
+async function editProduct(id){
+ const {data,error}=await db.from("products").select("*").eq("id",id).single();if(error){alert(error.message);return;}
+ $("editId").value=data.id;$("pName").value=data.name||"";$("pDescription").value=data.description||"";$("pPrice").value=data.price||"";
+ $("pCategory").value=data.category||"Tişört";$("pSizes").value=(data.sizes||[]).join(", ");$("pActive").checked=data.is_active;
+ currentProductImages=getImages(data);currentDescriptionImages=data.description_images||[];
+ $("existingImages").innerHTML=currentProductImages.map((src,i)=>`<div class="image-tile"><img src="${escapeHTML(src)}" alt="Ürün fotoğrafı ${i+1}"><button type="button" onclick="removeProductImage(${i})">Kaldır</button></div>`).join("");
+ $("existingDescriptionImages").innerHTML=currentDescriptionImages.map((src,i)=>`<div class="image-tile"><img src="${escapeHTML(src)}" alt="Açıklama fotoğrafı ${i+1}"><button type="button" onclick="removeDescriptionImage(${i})">Kaldır</button></div>`).join("");window.scrollTo({top:0,behavior:"smooth"});
+}
+function removeProductImage(index){currentProductImages.splice(index,1);$("existingImages").innerHTML=currentProductImages.map((src,i)=>`<div class="image-tile"><img src="${escapeHTML(src)}" alt="Ürün fotoğrafı ${i+1}"><button type="button" onclick="removeProductImage(${i})">Kaldır</button></div>`).join("");}
+function removeDescriptionImage(index){currentDescriptionImages.splice(index,1);$("existingDescriptionImages").innerHTML=currentDescriptionImages.map((src,function removeDescriptionImage(index){
+ currentDescriptionImages.splice(index,1);
+ $("existingDescriptionImages").innerHTML=currentDescriptionImages.map((src,i)=>`<div class="image-tile"><img src="${escapeHTML(src)}" alt="Açıklama fotoğrafı ${i+1}"><button type="button" onclick="removeDescriptionImage(${i})">Kaldır</button></div>`).join("");
+}
 
 async function saveProduct(){
- if(!isAdmin)return alert("Yönetici girişi gerekli.");
- const id=$("productId").value;
- const name=$("pName").value.trim();
- const price=Number($("pPrice").value);
- if(!name||!Number.isFinite(price)||price<0){$("productStatus").textContent="Ürün adı ve geçerli fiyat gir.";return}
+ if(!isAdmin)return;
  $("productStatus").textContent="Kaydediliyor...";
  try{
-  let old=null;
-  if(id){
-   const result=await db.from("products").select("*").eq("id",id).single();
-   if(result.error)throw result.error;
-   old=result.data;
-  }
-  const newImages=await uploadImages($("pImages").files);
-  const newDescriptionImages=await uploadImages($("pDescriptionImages").files);
-  const oldImages=old?productImages(old):[];
-  const oldDesc=old&&Array.isArray(old.description_images)?old.description_images:[];
-  const imageUrls=[...oldImages,...newImages];
-  const descriptionImages=[...oldDesc,...newDescriptionImages];
-  if(imageUrls.length>10||descriptionImages.length>10){
-   throw new Error("En fazla 10 ürün fotoğrafı ve 10 açıklama görseli ekleyebilirsin.");
-  }
+  const name=$("pName").value.trim(),price=Number($("pPrice").value);
+  if(!name)throw new Error("Ürün adı gerekli.");
+  if(!Number.isFinite(price)||price<0)throw new Error("Geçerli bir fiyat gir.");
+  let images=[...currentProductImages],descImages=[...currentDescriptionImages];
+  const selected=[...$("pImages").files],selectedDesc=[...$("pDescriptionImages").files];
+  if(selected.length)images=images.concat(await uploadImages(selected));
+  if(selectedDesc.length)descImages=descImages.concat(await uploadImages(selectedDesc));
+  if(images.length>10||descImages.length>10)throw new Error("En fazla 10 fotoğraf yükleyebilirsin.");
   const payload={
    name,
+   description:$("pDescription").value.trim(),
    price,
    category:$("pCategory").value,
    sizes:$("pSizes").value.split(",").map(x=>x.trim()).filter(Boolean),
-   description:$("pDescription").value,
-   image_urls:imageUrls,
-   image_url:imageUrls[0]||null,
-   description_images:descriptionImages,
+   image_url:images[0]||null,
+   image_urls:images,
+   description_images:descImages,
    is_active:$("pActive").checked
   };
-  const result=id
-   ?await db.from("products").update(payload).eq("id",id)
-   :await db.from("products").insert(payload);
+  const id=$("editId").value;
+  const result=id?await db.from("products").update(payload).eq("id",id):await db.from("products").insert(payload);
   if(result.error)throw result.error;
-  $("productStatus").textContent="Ürün başarıyla kaydedildi.";
-  resetProductForm();
+  $("productStatus").textContent="Ürün kaydedildi.";
+  clearProductForm();
   await loadAdmin();
-  await loadStore();
- }catch(error){
-  $("productStatus").textContent="Hata: "+error.message;
+  await loadProducts();
+ }catch(e){
+  $("productStatus").textContent=e.message||"Bir hata oluştu.";
  }
 }
 
-function resetProductForm(){
- $("productId").value="";
- $("pName").value="";$("pPrice").value="";
- $("pDescription").value="";$("pSizes").value="";
- $("pImages").value="";$("pDescriptionImages").value="";
- $("pActive").checked=true;
- $("existingProductImages").innerHTML="";
- $("existingDescriptionImages").innerHTML="";
- $("productFormTitle").textContent="Ürün Ekle";
-}
-
-async function editProduct(id){
- const {data,error}=await db.from("products").select("*").eq("id",id).single();
- if(error)return alert(error.message);
- editingProduct=data;
- $("productId").value=data.id;
- $("pName").value=data.name||"";
- $("pPrice").value=data.price||"";
- $("pDescription").value=data.description||"";
- $("pCategory").value=data.category||"Diğer";
- $("pSizes").value=(data.sizes||[]).join(", ");
- $("pActive").checked=!!data.is_active;
- $("existingProductImages").innerHTML=productImages(data).map(url=>`<img src="${safeImage(url)}">`).join("");
- $("existingDescriptionImages").innerHTML=(data.description_images||[]).map(url=>`<img src="${safeImage(url)}">`).join("");
- $("productFormTitle").textContent="Ürünü Düzenle";
- $("productStatus").textContent="Yeni fotoğraflar eklendikçe mevcut fotoğraflara eklenir.";
- window.scrollTo(0,$("adminPanel").offsetTop);
-}
-
 async function deleteProduct(id){
- if(!confirm("Bu ürünü silmek istediğine emin misin?"))return;
+ if(!isAdmin||!confirm("Bu ürünü silmek istediğine emin misin?"))return;
  const {error}=await db.from("products").delete().eq("id",id);
- if(error)return alert(error.message);
- await loadAdmin();await loadStore();
+ if(error){alert(error.message);return;}
+ await loadAdmin();
+ await loadProducts();
 }
 
 async function saveBanner(){
@@ -492,5 +295,41 @@ async function saveBanner(){
   const file=$("bImage").files[0];
   if(!file)throw new Error("Bir kampanya görseli seç.");
   const urls=await uploadImages([file]);
-  const {error}=await db.from("homepage_banners").insert({
-   title:$("bTitle").value.tri
+  const payload={
+   title:$("bTitle").value.trim(),
+   subtitle:$("bSubtitle").value.trim(),
+   image_url:urls[0],
+   sort_order:Number($("bOrder").value)||0,
+   is_active:$("bActive").checked
+  };
+  if(!payload.title)throw new Error("Kampanya başlığı gerekli.");
+  const {error}=await db.from("homepage_banners").insert(payload);
+  if(error)throw error;
+  $("bannerStatus").textContent="Kampanya kaydedildi.";
+  $("bTitle").value="";
+  $("bSubtitle").value="";
+  $("bImage").value="";
+  await loadAdmin();
+  await loadBanners();
+ }catch(e){
+  $("bannerStatus").textContent=e.message||"Bir hata oluştu.";
+ }
+}
+
+async function deleteBanner(id){
+ if(!isAdmin||!confirm("Kampanyayı silmek istiyor musun?"))return;
+ const {error}=await db.from("homepage_banners").delete().eq("id",id);
+ if(error){alert(error.message);return;}
+ await loadAdmin();
+ await loadBanners();
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+ loadProducts();
+ loadBanners();
+ updateCartCount();
+ if(location.hash==="#admin")goAdmin();
+});
+</script>
+</body>
+</html>
